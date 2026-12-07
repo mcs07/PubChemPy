@@ -663,7 +663,7 @@ def get_cids(
     domain: str = "compound",
     searchtype: str | None = None,
     **kwargs: QueryParam,
-) -> list[int]:
+) -> list[int] | list[dict[str, t.Any]]:
     """Retrieve Compound Identifiers (CIDs) for the specified query from PubChem.
 
     CIDs are unique numerical identifiers assigned to each standardized compound
@@ -679,8 +679,10 @@ def get_cids(
         **kwargs: Additional parameters to pass to the request.
 
     Returns:
-        List of CIDs (integers) that match the search criteria. Empty list if no
-        matches found.
+        List of CIDs (integers), or a list of dictionaries mapping source records
+        to their associated CIDs. For example, substance queries return dictionaries
+        with an SID and, when available, a CID list. Pass ``list_return="flat"`` to
+        request a flat list of unique CIDs instead. Empty list if no matches found.
     """
     results = get_json(
         identifier, namespace, domain, "cids", searchtype=searchtype, **kwargs
@@ -699,7 +701,7 @@ def get_sids(
     domain: str = "compound",
     searchtype: str | None = None,
     **kwargs: QueryParam,
-) -> list[int]:
+) -> list[int] | list[dict[str, t.Any]]:
     """Retrieve Substance Identifiers (SIDs) for the specified query from PubChem.
 
     SIDs are unique numerical identifiers assigned to each substance record
@@ -715,8 +717,9 @@ def get_sids(
         **kwargs: Additional parameters to pass to the request.
 
     Returns:
-        List of SIDs (integers) that match the search criteria. Empty list if no
-        matches found.
+        List of SIDs (integers), or a list of dictionaries mapping source records
+        to their associated SIDs. Pass ``list_return="flat"`` to request a flat
+        list of unique SIDs instead. Empty list if no matches found.
     """
     results = get_json(
         identifier, namespace, domain, "sids", searchtype=searchtype, **kwargs
@@ -735,7 +738,7 @@ def get_aids(
     domain: str = "compound",
     searchtype: str | None = None,
     **kwargs: QueryParam,
-) -> list[int]:
+) -> list[int] | list[dict[str, t.Any]]:
     """Retrieve Assay Identifiers (AIDs) for the specified query from PubChem.
 
     AIDs are unique numerical identifiers assigned to each biological assay
@@ -751,8 +754,9 @@ def get_aids(
         **kwargs: Additional parameters to pass to the request.
 
     Returns:
-        List of AIDs (integers) that match the search criteria. Empty list if no
-        matches found.
+        List of AIDs (integers), or a list of dictionaries mapping source records
+        to their associated AIDs. Pass ``list_return="flat"`` to request a flat
+        list of unique AIDs instead. Empty list if no matches found.
     """
     results = get_json(
         identifier, namespace, domain, "aids", searchtype=searchtype, **kwargs
